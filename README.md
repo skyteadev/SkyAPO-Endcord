@@ -1,10 +1,10 @@
-# SkyAPO-EC Mic Gain
+# SkyAPO-EC Mic Gain — EXPERIMENTAL
 
 Endcord Vendetta URL plugin, installed from **Settings → Plugins → +**.
 
 ## Current capability
 
-This release provides a persistent enable preference and −12…+12 dB gain control using Endcord's exposed plugin UI and storage APIs. **It does not process microphone audio.** The official Endcord JavaScript plugin API at target commit `b7dfd7140bd12e620f8ef473c93bc740f3df05a9` exposes no outgoing PCM/audio-processing callback, and the supported URL plugin sandbox exposes no native audio bridge. The UI states this in the plugin settings. No microphone permission is requested.
+This experimental release provides a persistent enable preference and −12…+12 dB gain control using Endcord's exposed plugin UI and storage APIs. **It does not process microphone audio.** The official Endcord JavaScript plugin API at target commit `b7dfd7140bd12e620f8ef473c93bc740f3df05a9` exposes no outgoing PCM/audio-processing callback, and the supported URL plugin sandbox exposes no native audio bridge. The UI states this in the plugin settings. No microphone permission is requested.
 
 Do not interpret saved values as active gain. Actual microphone processing requires an upstream, app-scoped outgoing PCM processor callback, invoked only after permission, mute and push-to-talk gates, and tied to call lifecycle.
 
