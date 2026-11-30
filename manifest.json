@@ -1,6 +1,6 @@
 {
-  "name": "SkyAPO-EC Mic Gain (settings-only)",
-  "description": "Persistent microphone gain preferences. Audio processing is unavailable through the current Endcord JavaScript plugin API.",
+  "name": "SkyAPO-EC Mic Gain (EXPERIMENTAL)",
+  "description": "Experimental settings-only release. Microphone audio processing is unavailable through the current Endcord JavaScript plugin API.",
   "authors": [
     {
       "name": "SkyAPO-EC contributors"
@@ -10,3 +10,4 @@
   "hash": "cdbe21d1c02eed37a527d957e14ed6c311ebf8fcd4a3e47df57ec62d7824bc36",
   "vendetta": {}
 }
+
