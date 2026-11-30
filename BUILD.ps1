@@ -7,7 +7,8 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $manifestPath = Join-Path $root "manifest.json"
 $entryPath = Join-Path $root "index.js"
 $manifest = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
-$actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $entryPath).Hash.ToLowerInvariant()
+$entryBytes = [Text.Encoding]::UTF8.GetBytes(([IO.File]::ReadAllText($entryPath) + "`r`n"))
+$actual = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($entryBytes)).ToLowerInvariant()
 if ($manifest.hash -ne $actual) { throw "manifest hash mismatch: expected $($manifest.hash), actual $actual" }
 if ($manifest.main -ne "index.js") { throw "Unexpected plugin main file: $($manifest.main)" }
 if ($manifest.hash -notmatch '^[0-9a-f]{64}$') { throw "Manifest hash is not SHA-256 hex" }
