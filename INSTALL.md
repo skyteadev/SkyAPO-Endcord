@@ -5,11 +5,19 @@
 1. In Endcord, open **Settings → Endcord → Plugins**.
 2. Tap **+** and enter `https://skyteadev.github.io/SkyAPO-Endcord/`.
 3. Review the source/risk prompt and install. Endcord retrieves `manifest.json` and `index.js` over HTTPS and verifies the manifest SHA-256.
-4. Enable the plugin and open its settings to see the persistent preference controls and backend status.
+4. Enable the plugin and open its settings to see the saved preferences and backend status.
+
+## Update an already installed copy
+
+1. Keep using the same Pages URL above; this preserves the existing plugin identity and its storage.
+2. In **Settings → Endcord → Plugins**, open the SkyAPO-EC plugin info menu and tap **Refetch**.
+3. Endcord downloads the new manifest and JavaScript, verifies the SHA-256, then reloads the plugin. Reopen its settings.
+
+Do not tap **Clear data**. The plugin stores preferences under the URL identity.
 
 The settings do not alter microphone audio. Real gain is blocked by the absence of a supported outgoing PCM callback in the target Endcord API.
 
-**Hosting status:** GitHub Pages is live with source **GitHub Actions**. Both public files return HTTP 200, and the served `index.js` SHA-256 matches `manifest.json`. The prior device attempt was against the raw GitHub host, which Endcord rejected under its existing HTTPS response-validation guard. The Pages URL has not been installed/tested in-app yet; no security guard was bypassed.
+**Hosting status:** GitHub Pages is live with source **GitHub Actions**. Both public files return HTTP 200, and the served `index.js` SHA-256 matches `manifest.json`. The v0.1.0 install is user-reported as successful; the v0.1.1 settings update has not been tested on-device yet. No security guard was bypassed.
 
 ## Local build
 

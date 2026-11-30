@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "0.1.0",
+    [string]$Version = "0.1.1",
     [switch]$SkipZip
 )
 $ErrorActionPreference = "Stop"
@@ -10,6 +10,8 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw "Node.js 20+ 
 & node --check $entryPath
 if ($LASTEXITCODE -ne 0) { throw "JavaScript syntax check failed" }
 Write-Output "JavaScript syntax: PASS"
+& node --test (Join-Path $root "tests/plugin.test.cjs")
+if ($LASTEXITCODE -ne 0) { throw "Plugin compatibility tests failed" }
 $manifest = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
 if ($manifest.name -notmatch 'experimental|settings-only') { throw "Release must be labelled experimental/settings-only" }
 $entryText = [IO.File]::ReadAllText($entryPath).TrimEnd([char[]]"`r`n")
@@ -53,4 +55,3 @@ try {
     if ($zipHash -ne $manifest.hash) { throw "ZIP entry hash mismatch: $zipHash" }
     Write-Output "ZIP structure and entrypoint hash: PASS ($zipHash)"
 } finally { $archive.Dispose() }
-
