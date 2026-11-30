@@ -7,7 +7,8 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $manifestPath = Join-Path $root "manifest.json"
 $entryPath = Join-Path $root "index.js"
 $manifest = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
-$entryBytes = [Text.Encoding]::UTF8.GetBytes(([IO.File]::ReadAllText($entryPath) + "`r`n"))
+$entryText = [IO.File]::ReadAllText($entryPath).TrimEnd([char[]]"`r`n")
+$entryBytes = [Text.Encoding]::UTF8.GetBytes($entryText + "`r`n")
 $actual = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($entryBytes)).ToLowerInvariant()
 if ($manifest.hash -ne $actual) { throw "manifest hash mismatch: expected $($manifest.hash), actual $actual" }
 if ($manifest.main -ne "index.js") { throw "Unexpected plugin main file: $($manifest.main)" }
