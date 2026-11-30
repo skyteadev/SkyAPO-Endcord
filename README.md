@@ -14,11 +14,10 @@ In Endcord: **Settings → Endcord → Plugins → +**, then enter:
 
 `https://skyteadev.github.io/SkyAPO-Endcord/`
 
-This is the intended URL-plugin directory. **GitHub Pages is not enabled yet**, so this URL currently returns 404. The Pages workflow is ready; the repository must have **Settings → Pages → Build and deployment → Source: GitHub Actions** enabled before the workflow can publish it. The raw GitHub files are public and hash-valid, but Endcord on the test device rejected that response under its HTTPS response guard, so it is not presented as a working install URL.
+This is the live HTTPS URL-plugin directory. Its `manifest.json` and `index.js` endpoints return HTTP 200, and the served entrypoint SHA-256 matches the manifest. The previous test used the raw GitHub host and Endcord rejected its response URL; this GitHub Pages host has now been deployed, but its in-app installation has not been retested. The release remains experimental and does not process microphone PCM.
 
 ## Build and checks
 
 Requires PowerShell 7+ and Node.js 20+. Run `./BUILD.ps1`. The script verifies manifest hash and creates `dist/SkyAPO-EC-v0.1.0.zip`, containing exactly the URL-plugin root files. GitHub Actions runs the same checks and attaches the ZIP to tagged releases.
 
 This repository deliberately contains no APK, DEX or native hook.
-
