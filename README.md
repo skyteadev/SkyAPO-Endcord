@@ -12,9 +12,9 @@ Do not interpret saved values as active gain. Actual microphone processing requi
 
 In Endcord: **Settings → Endcord → Plugins → +**, then enter:
 
-`https://raw.githubusercontent.com/skyteadev/SkyAPO-Endcord/main/`
+`https://raw.githubusercontent.com/skyteadev/SkyAPO-Endcord/791cd7aa1f1d76f65bb25dd398c2a087295d9210/`
 
-Endcord fetches `manifest.json` and the manifest's `index.js`; the manifest SHA-256 is verified by Endcord. Source updates can be reviewed before applying in Endcord's plugin UI.
+Endcord fetches `manifest.json` and the manifest's `index.js`; the manifest SHA-256 is verified by Endcord. The URL above pins the source revision used for the device install attempt. Source updates can be reviewed before applying in Endcord's plugin UI.
 
 ## Build and checks
 
