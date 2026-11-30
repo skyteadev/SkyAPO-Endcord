@@ -6,7 +6,12 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $manifestPath = Join-Path $root "manifest.json"
 $entryPath = Join-Path $root "index.js"
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw "Node.js 20+ is required for JavaScript syntax validation" }
+& node --check $entryPath
+if ($LASTEXITCODE -ne 0) { throw "JavaScript syntax check failed" }
+Write-Output "JavaScript syntax: PASS"
 $manifest = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
+if ($manifest.name -notmatch 'experimental|settings-only') { throw "Release must be labelled experimental/settings-only" }
 $entryText = [IO.File]::ReadAllText($entryPath).TrimEnd([char[]]"`r`n")
 $entryBytes = [Text.Encoding]::UTF8.GetBytes($entryText + "`r`n")
 $actual = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($entryBytes)).ToLowerInvariant()
@@ -32,4 +37,20 @@ $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash.ToLowerInvariant(
 Set-Content -LiteralPath "$zip.sha256" -Value "$sha  $(Split-Path -Leaf $zip)" -NoNewline
 Write-Output "Plugin ZIP: $zip"
 Write-Output "Plugin ZIP SHA-256: $sha"
+$archive = [IO.Compression.ZipFile]::OpenRead($zip)
+try {
+    $names = @($archive.Entries | ForEach-Object FullName | Sort-Object)
+    if (($names -join ",") -ne "index.js,manifest.json") { throw "Unexpected ZIP contents: $($names -join ', ')" }
+    $entry = $archive.GetEntry("index.js")
+    $stream = $entry.Open()
+    try {
+        $memory = [IO.MemoryStream]::new()
+        try {
+            $stream.CopyTo($memory)
+            $zipHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($memory.ToArray())).ToLowerInvariant()
+        } finally { $memory.Dispose() }
+    } finally { $stream.Dispose() }
+    if ($zipHash -ne $manifest.hash) { throw "ZIP entry hash mismatch: $zipHash" }
+    Write-Output "ZIP structure and entrypoint hash: PASS ($zipHash)"
+} finally { $archive.Dispose() }
 
