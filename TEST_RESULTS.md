@@ -9,7 +9,7 @@
 | Build and distribution ZIP | PASS | `BUILD.ps1`: JavaScript syntax, all 20 tests, manifest hash, exact ZIP members and ZIP entrypoint hash passed. ZIP: `dist/SkyAPO-EC-v0.1.1.zip`; build emits its SHA-256 sidecar (ZIP timestamps vary by build). |
 | v0.1.0 Android result | USER-REPORTED | Installation, registration and enabling succeeded; opening settings failed with the invalid React element error. |
 | v0.1.1 Android settings | UNVERIFIED | No phone or Computer Use was performed. Manual testing is left to the user. |
-| GitHub Pages v0.1.0 | PASS | Pages and public endpoints had previously returned HTTP 200; deployed JS matched its manifest. The v0.1.1 commit will redeploy via Actions; verify the new run/endpoints before calling it published. |
+| GitHub Pages v0.1.1 | PASS | Deployment run #13 (commit `e56319a`) succeeded. Public `manifest.json` and `index.js` both returned HTTP 200; SHA-256 of the downloaded raw `index.js` bytes matched manifest hash `05bafbf2c4f24faf23dbba72d36fb4346e33c0f1b84798648f55ad635d66c76d`. |
 | Outgoing mic PCM processing | NOT IMPLEMENTED | Official URL plugin API exposes no PCM callback or native audio bridge. No transmitted audio change is claimed. |
 | Mute/PTT/call lifecycle with processing | NOT TESTED | There is no supported processing callback to validate. Existing Endcord/Discord controls are untouched. |
 
