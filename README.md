@@ -12,9 +12,9 @@ Do not interpret saved values as active gain. Actual microphone processing requi
 
 In Endcord: **Settings → Endcord → Plugins → +**, then enter:
 
-`https://raw.githubusercontent.com/skyteadev/SkyAPO-Endcord/791cd7aa1f1d76f65bb25dd398c2a087295d9210/`
+`https://skyteadev.github.io/SkyAPO-Endcord/`
 
-Endcord fetches `manifest.json` and the manifest's `index.js`; the manifest SHA-256 is verified by Endcord. The URL above pins the source revision used for the device install attempt. Source updates can be reviewed before applying in Endcord's plugin UI.
+This is the intended URL-plugin directory. **GitHub Pages is not enabled yet**, so this URL currently returns 404. The Pages workflow is ready; the repository must have **Settings → Pages → Build and deployment → Source: GitHub Actions** enabled before the workflow can publish it. The raw GitHub files are public and hash-valid, but Endcord on the test device rejected that response under its HTTPS response guard, so it is not presented as a working install URL.
 
 ## Build and checks
 
