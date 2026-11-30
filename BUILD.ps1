@@ -22,7 +22,8 @@ if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
 $stage = Join-Path ([IO.Path]::GetTempPath()) ("skyapo-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
-    Copy-Item -LiteralPath $manifestPath,$entryPath -Destination $stage
+    Copy-Item -LiteralPath $manifestPath -Destination $stage
+    [IO.File]::WriteAllText((Join-Path $stage "index.js"), $entryText + "`r`n", [Text.UTF8Encoding]::new($false))
     Compress-Archive -Path (Join-Path $stage "manifest.json"),(Join-Path $stage "index.js") -DestinationPath $zip -CompressionLevel Optimal
 } finally {
     Remove-Item -LiteralPath $stage -Recurse -Force
