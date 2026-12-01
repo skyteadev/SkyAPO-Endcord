@@ -4,9 +4,9 @@ The stable Endcord URL installer address is:
 
 `https://skyteadev.github.io/SkyAPO-Endcord/`
 
-The locally built v0.2.0 package is `dist/SkyAPO-EC-v0.2.0.zip`. This workspace run did not publish it, so the public URL may still serve the prior release. Do not infer v0.2.0 deployment from the local ZIP.
+v0.2.0 is published at this URL. Deployment verification returned HTTP 200 for both `manifest.json` and `index.js`; the served `index.js` SHA-256 matches the manifest (`2dcbd32a0da8da71afffc224549cbfd7e4c08db7d12077a512954ba34dc8be19`).
 
-When the release has been published, install/update through **Settings → Endcord → Plugins → +** and enter the URL above. Keep the URL identity when updating so plugin storage remains associated. Endcord verifies the manifest entrypoint hash.
+To install, open **Settings → Endcord → Plugins → +** and enter the URL above. To update an existing install, keep the same URL, open the SkyAPO plugin menu and choose **Refetch**; do not choose **Clear data**. Endcord verifies the manifest entrypoint hash and the stable URL preserves plugin storage.
 
 ## Audio limitation
 

@@ -11,6 +11,7 @@
 | Official Endcord audio API | BLOCKED | Source at `b7dfd7140bd12e620f8ef473c93bc740f3df05a9` exposes no supported outgoing PCM/native processing interface. The API grep against that commit returned no audio-capture/voice-processing symbols. |
 | Experimental patched host/native adapter | UNVERIFIED | Not built in this run and not an Official API. No claim of app integration or transmitted audio is made. |
 | Android runtime, permission, mute, PTT and disconnect | SKIP | No device/computer interaction. Synthetic unit cases test mixer gate behavior only; they do not validate Discord/Endcord runtime lifecycle. |
-| Pages v0.2.0 deployment | PENDING | Verify after the v0.2.0 source push and Pages workflow. |
+| Pages v0.2.0 deployment | PASS | Workflow [46596819692](https://github.com/skyteadev/SkyAPO-Endcord/actions/runs/46596819692) succeeded. Public `manifest.json` and `index.js` both returned HTTP 200; deployed version is `0.2.0`, and the served entrypoint SHA-256 matches the manifest: `2dcbd32a0da8da71afffc224549cbfd7e4c08db7d12077a512954ba34dc8be19`. |
+| GitHub prerelease | PASS | [v0.2.0 Experimental](https://github.com/skyteadev/SkyAPO-Endcord/releases/tag/v0.2.0) is marked prerelease and contains the URL-plugin ZIP and `.sha256` sidecar. Downloaded ZIP SHA-256 `ddd415bcda12a0b67b5eb7cca24eb02d8facc5cc02c124b7649aabbebfcc18e2` matches the sidecar; ZIP contains exactly `manifest.json` and `index.js`. |
 
 The suite verifies DSP math and package/UI fixtures. It does **not** establish that microphone audio is processed by Endcord Official.

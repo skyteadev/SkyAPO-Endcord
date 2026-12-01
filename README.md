@@ -19,7 +19,7 @@ The Kotlin DSP, buffer, preset and WAV components pass synthetic PCM tests. That
 
 Run `./BUILD.ps1` from PowerShell. It syntax-checks and tests the JavaScript plugin, runs the synthetic Kotlin test task, verifies `manifest.json` against `index.js`, and creates `dist/SkyAPO-EC-v0.2.0.zip`.
 
-The stable Pages directory URL remains `https://skyteadev.github.io/SkyAPO-Endcord/`. The v0.2.0 local ZIP is not evidence that the hosted endpoint has been updated.
+The stable Pages directory URL remains `https://skyteadev.github.io/SkyAPO-Endcord/`. v0.2.0 is deployed there; both `manifest.json` and `index.js` returned HTTP 200, and the served entrypoint SHA-256 matches the manifest: `2dcbd32a0da8da71afffc224549cbfd7e4c08db7d12077a512954ba34dc8be19`. Manual update steps are in [INSTALL.md](INSTALL.md).
 
 ## License
 
