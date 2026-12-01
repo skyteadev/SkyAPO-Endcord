@@ -26,8 +26,12 @@ jobs:
       - name: Build and verify plugin
         shell: pwsh
         run: |
-          $version = "${{ github.ref_name }}"
-          if ($version.StartsWith("v")) { $version = $version.Substring(1) }
+          $ref = "${{ github.ref }}"
+          if ($ref.StartsWith("refs/tags/v")) {
+            $version = $ref.Substring("refs/tags/v".Length)
+          } else {
+            $version = (Get-Content -Raw manifest.json | ConvertFrom-Json).version
+          }
           ./BUILD.ps1 -Version $version
           Expand-Archive -LiteralPath "dist/SkyAPO-EC-v$version.zip" -DestinationPath site -Force
       - uses: actions/upload-pages-artifact@v3
@@ -35,4 +39,3 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
-

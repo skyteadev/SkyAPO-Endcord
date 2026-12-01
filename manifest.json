@@ -1,12 +1,13 @@
 {
-  "name": "SkyAPO-EC Mic Gain (EXPERIMENTAL v0.1.1)",
-  "description": "Experimental settings-only release. Microphone audio processing is unavailable through the current Endcord JavaScript plugin API.",
+  "name": "SkyAPO-EC Full Sky Mic Gain Port (EXPERIMENTAL v0.2.0)",
+  "description": "Experimental XPI feature port. Native PCM processing requires a development Endcord host with audio capture API 1.2.2; unsupported features remain disabled.",
   "authors": [
     {
       "name": "SkyAPO-EC contributors"
     }
   ],
   "main": "index.js",
-  "hash": "05bafbf2c4f24faf23dbba72d36fb4346e33c0f1b84798648f55ad635d66c76d",
+  "version": "0.2.0",
+  "hash": "2dcbd32a0da8da71afffc224549cbfd7e4c08db7d12077a512954ba34dc8be19",
   "vendetta": {}
 }

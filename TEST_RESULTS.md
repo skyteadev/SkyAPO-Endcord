@@ -1,16 +1,16 @@
-# Test results — v0.1.1 candidate
+# Test results — v0.2.0 candidate
 
-| Check | Status | Result |
+| Check | Status | Evidence / scope |
 |---|---|---|
-| Endcord API audit | PASS | Reviewed the exact `b7dfd7140bd12e620f8ef473c93bc740f3df05a9` implementation: Vendetta bootstrap/eval, settings registration, plugin lifecycle, storage, React/React Native exports, Forms resolver, URL manifest/update path. |
-| v0.1.0 settings crash cause | CONFIRMED AT API BOUNDARY | Old plugin passed nested `Forms.FormText`, `Forms.FormSwitchRow`, `Forms.FormSliderRow` directly to React. The API resolves `Forms` by the `Form` and `FormSection` exports only; those nested exports were not validated. The provided error does not identify which individual element was undefined. |
-| JavaScript compatibility suite | PASS | `node --test tests/plugin.test.cjs`: **20 passed, 0 failed**. Covers plugin evaluation/default export, lifecycle, settings tree, light/dark theme, missing/lazy native exports, storage, enable toggle, gain boundaries, reset, persisted values, update URL continuity, manifest hash and forbidden audio/network API use. Uses an Endcord API fixture; it is not a real Android renderer. |
-| Original Kotlin DSP suite | PASS | Recompiled the unchanged `Pcm16Gain.kt`, `SkyMixer.kt`, and `Test.kt` into a temporary output directory: **18 synthetic PCM tests passed**. This does not prove app audio integration. |
-| Build and distribution ZIP | PASS | `BUILD.ps1`: JavaScript syntax, all 20 tests, manifest hash, exact ZIP members and ZIP entrypoint hash passed. ZIP: `dist/SkyAPO-EC-v0.1.1.zip`; build emits its SHA-256 sidecar (ZIP timestamps vary by build). |
-| v0.1.0 Android result | USER-REPORTED | Installation, registration and enabling succeeded; opening settings failed with the invalid React element error. |
-| v0.1.1 Android settings | UNVERIFIED | No phone or Computer Use was performed. Manual testing is left to the user. |
-| GitHub Pages v0.1.1 | PASS | Deployment run #13 (commit `e56319a`) succeeded. Public `manifest.json` and `index.js` both returned HTTP 200; SHA-256 of the downloaded raw `index.js` bytes matched manifest hash `05bafbf2c4f24faf23dbba72d36fb4346e33c0f1b84798648f55ad635d66c76d`. |
-| Outgoing mic PCM processing | NOT IMPLEMENTED | Official URL plugin API exposes no PCM callback or native audio bridge. No transmitted audio change is claimed. |
-| Mute/PTT/call lifecycle with processing | NOT TESTED | There is no supported processing callback to validate. Existing Endcord/Discord controls are untouched. |
+| Plugin JavaScript syntax | PASS | `node --check index.js` |
+| Plugin UI/storage/bridge fixtures | PASS | `node --test tests/plugin.test.cjs`: 27 passed, 0 failed. Fixtures test six sections, settings persistence, unavailable-host fallback, controls, presets, themes and forbidden feature/network checks; not a real Android renderer. |
+| DSP/PCM/preset/WAV synthetic suite | PASS | `native/gradlew.bat testPcm --no-daemon --console=plain`: 38 passed, 0 failed, synthetic PCM only. Includes retained engine tests, mixer/effects, bounded output, queue, presets, WAV decode/mix, and PCM16 validation. |
+| Synthetic DSP block benchmark | PASS (JVM only) | 0.682 ms for a 10 ms, 48 kHz PCM block on the current Windows JVM. Not an Android A31 benchmark. |
+| URL plugin package | PASS | `BUILD.ps1` produced `dist/SkyAPO-EC-v0.2.0.zip`; exact entries `index.js`, `manifest.json`; ZIP entrypoint bytes match manifest hash. ZIP SHA-256 for this build: `c89825d31a16108eda7cba18c92b9adf892d97ff8e95b13445c2086f840f4c80`. |
+| Entrypoint manifest hash | PASS | SHA-256 `2dcbd32a0da8da71afffc224549cbfd7e4c08db7d12077a512954ba34dc8be19` under the build's UTF-8/CRLF canonicalization. |
+| Official Endcord audio API | BLOCKED | Source at `b7dfd7140bd12e620f8ef473c93bc740f3df05a9` exposes no supported outgoing PCM/native processing interface. The API grep against that commit returned no audio-capture/voice-processing symbols. |
+| Experimental patched host/native adapter | UNVERIFIED | Not built in this run and not an Official API. No claim of app integration or transmitted audio is made. |
+| Android runtime, permission, mute, PTT and disconnect | SKIP | No device/computer interaction. Synthetic unit cases test mixer gate behavior only; they do not validate Discord/Endcord runtime lifecycle. |
+| Pages v0.2.0 deployment | PENDING | Verify after the v0.2.0 source push and Pages workflow. |
 
-The 18 synthetic Kotlin checks verify DSP math only. The 20 JavaScript fixture tests verify plugin/settings compatibility only. Neither test group demonstrates microphone transmission.
+The suite verifies DSP math and package/UI fixtures. It does **not** establish that microphone audio is processed by Endcord Official.

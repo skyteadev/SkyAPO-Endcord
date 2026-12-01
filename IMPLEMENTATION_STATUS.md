@@ -1,25 +1,28 @@
-# Implementation status — v0.1.1 experimental
+# Implementation status — v0.2.0 experimental
 
-**PARTIAL.** The settings crash has been repaired in source and passes 20 simulated compatibility tests. Android verification of v0.1.1 remains with the user. Outgoing microphone PCM processing is not implemented.
+**PARTIAL.** The plugin UI, settings bridge contract and local synthetic PCM/DSP pipeline are implemented and pass their automated checks. Outgoing PCM processing is **not integrated with Endcord Official**.
 
-## Settings crash repair
+## Verified in this workspace
 
-The v0.1.0 code used `Forms.FormText`, `Forms.FormSwitchRow`, and `Forms.FormSliderRow` without checking those nested values. At the target commit, Endcord exposes `Forms` as a lazy Metro module resolved by `Form` and `FormSection`; it does not guarantee every nested property. The reported React error is consistent with an undefined nested component. The error message did not identify which exact member was undefined, so this report does not guess one.
+- Endcord URL plugin entrypoint renders six sections and safely degrades when optional exports or the native host bridge are missing.
+- Enable, bounded gain and DSP settings are persisted through the plugin storage fixture and forwarded only when the optional native bridge reports itself available.
+- DSP, PCM16 conversion, bounded SPSC music buffer, presets, WAV decoding/mixing and regression cases pass synthetic tests.
+- `BUILD.ps1` produces the URL-plugin ZIP and validates the manifest entrypoint SHA-256.
 
-v0.1.1 removes all nested Form dependencies. It builds settings from Endcord's React and React Native exports, validates component types before creating elements, falls back from optional Switch/Pressable/ScrollView exports, and returns safely with diagnostics if required primitives are missing. Preferences use the provided `vendetta.plugin.storage` object. The screen has an enable preference, a −12…+12 dB stepper, reset action, backend status, and light/dark colors. Stored gain remains a preference only.
+## Endcord Official blocker
 
-## Audio boundary
+At official target commit `b7dfd7140bd12e620f8ef473c93bc740f3df05a9`, the supported URL plugin APIs expose JavaScript plugin lifecycle, storage and UI facilities, but no outgoing PCM callback or supported native audio bridge. The committed API source also has no audio-capture/voice-processing API. Thus the official plugin can display capability status and saved preferences, but it cannot change microphone audio. Its audio controls remain disabled when the custom development API is absent.
 
-At `b7dfd7140bd12e620f8ef473c93bc740f3df05a9`, `bundle/src/core/vendetta/api.tsx` exposes plugin storage, React Native/UI, patching and Metro helpers, but no outgoing PCM callback or native audio bridge. `bundle/src/core/vendetta/plugins.ts` evaluates URL plugin JS and manages lifecycle; it does not expose host audio processing. No supported API was found.
+A separate, uncommitted development worktree contains an experimental `AudioCaptureController` patch and native plugin adapter. That API is not in the target commit or Endcord Official, and this check did not build that patched host or validate a real call. It is not represented as a supported or installable production path.
 
-The minimum upstream requirement for real gain is a documented app-scoped outgoing PCM processor API with format/rate/channel metadata, bounded synchronous processing, lifecycle-safe unregister, and host enforcement of permission, mute, push-to-talk and call state.
+For a safe supported integration, upstream would need an app-scoped outgoing PCM processor callback after the host's permission, mute and push-to-talk gates and before encoding, plus format metadata, call/disconnect lifecycle, bounded real-time buffer semantics, registration cleanup, and an explicit enable/disable contract. The callback must retain host control over permission and transmission state.
 
-The existing Kotlin DSP files and 18 synthetic tests remain unchanged in the separate `SkyAPO-EC-v0.1.0` source project. They are not called by this URL plugin and are not represented as microphone processing.
+## Feature availability
 
-## Distribution and verification
+- **Implemented and tested synthetically:** microphone DSP engine; gain and bounded output; effects in the existing engine; PCM ring buffer; preset catalog; WAV PCM/float decode and synthetic mixing; plugin settings/controls and fallbacks.
+- **Not connected to Endcord Official audio:** all microphone PCM processing and outgoing transmission.
+- **Disabled or unavailable in the official plugin UI:** local file picker/playback/mixing, HTTPS audio playback and monitoring. Decoder-related code is not a user-connected Endcord feature.
+- **Unverified:** Android rendering, codec support on the target device, custom host API build, actual audio callback behavior, transmitted call audio, mute/PTT/disconnect behavior, Android latency and CPU usage.
+- **Removed:** Tab Capture.
 
-- Plugin version: `0.1.1`, marked **EXPERIMENTAL**.
-- Stable install/update URL: `https://skyteadev.github.io/SkyAPO-Endcord/`.
-- GitHub Actions runs compatibility tests, hash/ZIP checks, Pages deploys and tagged release packaging.
-- User reported v0.1.0 install/register/enable succeeded but settings crashed. v0.1.1 is not yet manually tested on Android.
-- No audio capture, microphone permission request, credentials, telemetry, APK changes, or security bypass is included.
+No phone interaction, audio recording, permission bypass, credential access or system-wide audio modification was performed.

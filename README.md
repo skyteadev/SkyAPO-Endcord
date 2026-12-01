@@ -1,27 +1,26 @@
-# SkyAPO-EC Mic Gain — EXPERIMENTAL v0.1.1
+# SkyAPO-EC — EXPERIMENTAL v0.2.0
 
-Endcord Vendetta URL plugin, installed from **Settings → Plugins → +**.
+SkyAPO-EC ports portions of the Sky Mic Gain browser extension to Endcord's URL-plugin UI. Tab Capture is removed.
 
-## Current capability
+## Honest audio status
 
-This experimental release provides a persistent enable preference, a bounded −12…+12 dB saved gain preference, and reset control using Endcord's exposed React Native and storage APIs. **It does not process microphone audio.** The official Endcord JavaScript plugin API at target commit `b7dfd7140bd12e620f8ef473c93bc740f3df05a9` exposes no outgoing PCM/audio-processing callback, and the supported URL plugin sandbox exposes no native audio bridge. The UI states this in the plugin settings. No microphone permission is requested.
+**Endcord Official does not expose an outgoing PCM processing callback to URL plugins at target commit `b7dfd7140bd12e620f8ef473c93bc740f3df05a9`.** The plugin cannot currently alter microphone audio in Endcord Official. The UI reports the missing backend and disables processing controls when the optional native API is absent. The separately edited development-host API is experimental and is not Endcord Official or a verified phone installation.
 
-Do not interpret saved values as active gain. Actual microphone processing requires an upstream, app-scoped outgoing PCM processor callback, invoked only after permission, mute and push-to-talk gates, and tied to call lifecycle.
+The Kotlin DSP, buffer, preset and WAV components pass synthetic PCM tests. That verifies the processing code in isolation, not microphone transmission, Android device performance or voice-call behavior. See [TEST_RESULTS.md](TEST_RESULTS.md) and [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
-## Install
+## Current state
 
-In Endcord: **Settings → Endcord → Plugins → +**, then enter:
+- The URL plugin settings UI has Overview, Microphone, Music, Master, Presets and Diagnostics sections, persistent preferences, safe component fallbacks, theme support and backend diagnostics.
+- The synthetic Kotlin engine includes microphone/music processing and bounded output. The test suite covers effects, PCM buffers, presets and WAV decoding/mixing.
+- Music selection/playback, HTTPS playback and local monitoring are unavailable in the Official URL-plugin flow and remain disabled in its UI.
+- Presets and processing controls do not imply that Official Endcord is processing audio.
 
-`https://skyteadev.github.io/SkyAPO-Endcord/`
+## Build
 
-This is the live HTTPS URL-plugin directory. Its `manifest.json` and `index.js` endpoints return HTTP 200, and the served entrypoint SHA-256 matches the manifest. The user reports v0.1.0 installed and enabled, but its settings crashed. v0.1.1 fixes the settings component compatibility issue and passes simulated API-fixture tests; the new settings screen still needs the user's Android re-test. The release remains experimental and does not process microphone PCM.
+Run `./BUILD.ps1` from PowerShell. It syntax-checks and tests the JavaScript plugin, runs the synthetic Kotlin test task, verifies `manifest.json` against `index.js`, and creates `dist/SkyAPO-EC-v0.2.0.zip`.
 
-### Update an existing installation
+The stable Pages directory URL remains `https://skyteadev.github.io/SkyAPO-Endcord/`. The v0.2.0 local ZIP is not evidence that the hosted endpoint has been updated.
 
-Keep the same plugin URL. In **Settings → Endcord → Plugins**, open the SkyAPO-EC info menu and choose **Refetch**. Endcord fetches the updated manifest/entrypoint and reloads the enabled plugin. Then open its settings again. Do not choose **Clear data**; the preferences are stored by the plugin URL.
+## License
 
-## Build and checks
-
-Requires PowerShell 7+ and Node.js 20+. Run `./BUILD.ps1`. It runs the compatibility tests, verifies the exact hosted entrypoint SHA-256, and creates `dist/SkyAPO-EC-v0.1.1.zip`, containing exactly the URL-plugin root files. GitHub Actions runs the same checks, deploys the URL files to Pages, and attaches the ZIP to tagged releases.
-
-This repository deliberately contains no APK, DEX or native hook.
+Distributed under [GPL-3.0-only](LICENSE). See [NOTICE.md](NOTICE.md) for upstream attribution and provenance notes.

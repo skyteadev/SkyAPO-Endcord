@@ -18,8 +18,12 @@ jobs:
       - name: Verify and package plugin
         shell: pwsh
         run: |
-          $version = "${{ github.ref_name }}"
-          if ($version.StartsWith("v")) { $version = $version.Substring(1) }
+          $ref = "${{ github.ref }}"
+          if ($ref.StartsWith("refs/tags/v")) {
+            $version = $ref.Substring("refs/tags/v".Length)
+          } else {
+            $version = (Get-Content -Raw manifest.json | ConvertFrom-Json).version
+          }
           ./BUILD.ps1 -Version $version
       - uses: actions/upload-artifact@v4
         with:
@@ -31,7 +35,14 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: SkyAPO-Endcord v0.2.0 Experimental
+          prerelease: true
+          body: |
+            Experimental v0.2.0 Sky Mic Gain port for Endcord's URL-plugin loader.
+
+            **Audio limitation:** Endcord Official at `b7dfd71` does not expose a supported outgoing PCM processing API. The plugin does not currently change microphone audio. Music playback and monitoring are unavailable in the official plugin flow. DSP tests use synthetic PCM only.
+
+            Update using the existing plugin URL: https://skyteadev.github.io/SkyAPO-Endcord/
           files: |
             dist/SkyAPO-EC-*.zip
             dist/SkyAPO-EC-*.zip.sha256
-
